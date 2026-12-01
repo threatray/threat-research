@@ -1,4 +1,29 @@
-**Samples (SHA256)**
+# VeilStealer
+
+Published: 2026-07-16
+
+References:
+- https://x.com/ThreatrayLabs/status/2077740033348702553
+
+## Summary
+
+We're tracking a new Go-based infostealer we call VeilStealer — named after the VEIL_RUN / RunVeil markers embedded in the binaries.
+
+It's built on a trojanized copy of Equilotl, the legitimate Go installer for the open-source Discord client mod Equicord. The sample installs the genuine mod as a decoy, then reuses its app.asar patching routine to implant a stealer into the Discord client itself.
+
+It carries routines for Discord token theft, browser cookie theft via AppBound/DPAPI, crypto wallet theft, and AI/LLM API-key theft.
+
+The AI-key routine is the notable part. It enumerates ~18 provider variables (OpenAI, Anthropic, Google/Gemini, Mistral, Cohere, DeepSeek, xAI, GitHub token …) across four sources: process environment variables, known AI-tool config paths (e.g. ~/.anthropic, ~/.claude), shell startup files, and project .env files. Matching config and .env files are staged to %TEMP% for exfiltration. AI credentials remain a less commonly targeted asset class in commodity stealers.
+
+It persists as a fake Windows Font Cache service via a Run key and terminates Discord before patching it.
+
+Exfiltration goes to a hardcoded Discord webhook. We discovered 11 samples via our code-similarity engine; all first observed on VT on 2026-06-30 within hours of each other and beaconing to the same webhook.
+
+Sample analysis: https://reports.threatray.com/68ce7670-8dbc-4039-ae18-dc57b8886ada
+
+## IOCs
+
+### Samples (SHA256)
 
 | SHA256                                                       | First seen (VT, UTC) |
 | ------------------------------------------------------------ | -------------------- |
@@ -13,7 +38,7 @@
 | `7dcc113684fe5bd9355866a59f4a901929ff5d07fb47a05d6c186d1e7b3f444f` | 2026-06-30 11:43     |
 | `ff99e0fbf4bffe07738630833155fccb0775deb29cf8e0d02a5019362072a9f5` | 2026-06-30 12:45     |
 
-**Host / Network**
+### Host / Network
 
 | IOC                                                          | Type         | Context                                                      |
 | ------------------------------------------------------------ | ------------ | ------------------------------------------------------------ |

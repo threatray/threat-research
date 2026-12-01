@@ -1,4 +1,35 @@
-## SHA256
+# RRCfg
+
+Published: 2026-11-04
+
+References:
+- https://x.com/ThreatrayLabs/status/2117998890343436613
+
+## Summary
+
+Earlier this week, our friends at @nextronresearch documented an RRCfg delivery chain. We hunted for implants with similar code in our platform and uncovered additional samples and delivery chains dating back to September 2026, using different hosts, sideloaded DLLs and C2 infrastructure.
+
+- 21 September 2026 — arphaCrashReport.exe / arphaDump64.dll.\
+Alibaba’s arphaCrashReport.exe, renamed 20260921163500-CC1DB4D9D1744A.exe, sideloads malicious arphaDump64.dll. Its bootstrap downloads Donut from hxxps://xiaxiazai.hkg.bcebos[.]com/kekehua/27.124.41[.]111.bin on Baidu Cloud BOS and executes it, loading RRCfg configured for 27.124.41[.]111:8083.\
+Report: https://reports.threatray.com/331547c6-2557-4ae6-9ac1-bcc17afd4f00
+
+- 23 September 2026 — ClosePre.exe / kcommon64.dll.\
+ClosePre.exe, renamed 2026095SDDE20.exe, sideloads malicious kcommon64.dll. Its bootstrap requests hxxps://gdnkdl[.]eu[.]cc/files/ahfayui.eu.cc.bin. No next-stage payload was received.
+
+- 22 October 2026 — BioEnrollmentHost.exe / wincorlib.dll.\
+Microsoft BioEnrollmentHost.exe, renamed 20261022128205.BC6FBTAC08T.exe, sideloads malicious wincorlib.dll. The DLL decrypts a bootstrap embedded in the host’s certificate table. It downloads Donut from hxxps://aawwf.hkg.bcebos[.]com/shiade/A03.bin, also on Baidu Cloud BOS, which loads RRCfg configured for 192.252.178[.]174:8083. The loader shares Nextron’s CAFEBABECAFEBABE marker, RC4 key AtkExEmbedKey2026, and SCURLTPL URL configuration.\
+Report: https://reports.threatray.com/83d1ff51-17f0-45fe-bc0d-3be585a6d965
+
+- 25 October 2026 — ahfayui[.]eu[.]cc C2 variant.\
+An RRCfg implant uses ahfayui[.]eu[.]cc, which resolved to 61.18.208[.]171. The same hostname appears in the payload filenames requested by the ClosePre and Edge loaders.\
+Report: https://reports.threatray.com/4cd9fe89-e33d-4bec-963f-4a5158ced9d8
+
+- 3 November 2026 — Edge notification_helper.exe / dbghelp.dll.\
+Microsoft Edge notification_helper.exe, renamed INV-No.20261102023748.exe, sideloads malicious dbghelp.dll. This loader also decrypts a certificate-embedded bootstrap, then requests hxxps://bmafhahl[.]eu[.]cc/files/ahfayui.eu.cc.bin. No next-stage payload was received.
+
+## IOCs
+
+### SHA256
 
 **2026-09-21 — arphaCrashReport.exe / arphaDump64.dll** — [Report](https://reports.threatray.com/331547c6-2557-4ae6-9ac1-bcc17afd4f00)
 
@@ -44,7 +75,7 @@
 | `INV-No.20261102023748.exe (host)` | `57ee684afd82017ed2e90273c297c7142802657d09c9c732d35234c49b381dba` |
 | `dbghelp.dll` | `a8199df9c157b3448065ef4c77968ba1abbdcef0acb134931deb0c80530e4782` |
 
-## Network indicators
+### Network indicators
 
 | Indicator | Role | Variant |
 | --- | --- | --- |

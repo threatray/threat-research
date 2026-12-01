@@ -1,3 +1,36 @@
+# KuinaExtractor
+
+Published: 2026-06-25
+
+References:
+- https://x.com/ThreatrayLabs/status/2070172299227959461
+- https://www.linkedin.com/feed/update/urn:li:activity:7475938777639800832
+- https://www.threatray.com/blog/kuinaextractor-six-months-of-a-rust-infostealers-evolution
+
+## Summary
+
+We tracked an undocumented Rust infostealer — KuinaExtractor — across six months of development.
+
+From a rough first build to a hardened, concealment-focused stealer, it appears to be the work of a single operator using the alias "Kuina" (later "k0to").
+
+Vietnamese-language strings throughout the code, a Vietnam-hosted C2 panel, and the Vietnamese CocCoc browser among its targets point to a Vietnamese-speaking developer.
+
+The builds form one clear lineage:
+- Dec 2025 — first build: Chrome App-Bound-Encryption bypass via LSASS, Discord-webhook exfil, single fodhelper UAC bypass
+- Jan 2026 — rewrite: recon expansion (8 WMIC queries, WiFi SSID, Credential Manager dump, 17-browser kill), Telegram-bot exfil, 7-method UAC table
+- Mar 2026 — production build: SilentCleanup UAC, ~40 browsers, VM/sandbox detection, ChaCha20-Poly1305
+- Jun 2026 — "k0to" rebrand: self-contained reqwest/hyper/rustls TLS stack, 28-byte XOR strings (incl. the C2 URL), PowerShell window-title sandbox checks, one-way Telegram
+
+Two side experiments ran in parallel and were abandoned:
+- KuinaCookieExtractor — a leaner Rust stealer (Roblox, Steam, Minecraft, FileZilla, Telegram tdata, Discord), exfiltrating over a Discord webhook
+- Zenith — a short-lived C2 whose debug build leaked and a mutex disguised as a network adapter name
+
+We linked the family through code similarities and the artefacts the developer kept reusing — shared mutexes, build-host paths, Telegram handles — which also tied the parallel codebases back to the same author.
+
+## IOCs
+
+### Samples
+
 | First Seen | SHA256 | C2 |
 | --- | --- | --- |
 | 2026-03-03 | `b6acdce1f0bf857ab01659840e683c2b9c0a6d92d40ce20f6853123e2a08b8ad` | _encrypted_ |

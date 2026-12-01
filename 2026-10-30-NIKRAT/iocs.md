@@ -1,4 +1,29 @@
-## SHA256
+# NIKRAT
+
+Published: 2026-10-30
+
+References:
+- https://x.com/ThreatrayLabs/status/2116194139003875407
+
+## Summary
+
+Following Cisco @TalosSecurity NIK C2 report (hxxps://blog[.]talosintelligence[.]com/nik-c2-new-ai-enabled-framework), we found additional samples and indicators. We previously featured this Go-based Windows RAT as NIKRAT in September’s ThreatrayTuesday tweet: https://reports.threatray.com/9336fae5-c3d3-4dda-99e9-b3fb8025d3de
+
+Our analysis identified two additional C2 addresses:
+- 2.26.49[.]181
+- 191.44.109[.]125
+
+Both addresses are associated with the same self-signed TLS certificate, with serial number:\
+7a47dbb89a7dbe9f33d9d6d5d3c04ca9bae6fbff
+
+We also found additional host indicators:
+- Commands to create a NIKGuardian scheduled task that launches NetworkGuard.vbs every minute
+- A registry Run value named NIKClient
+- Mutex names matching `Local\NIK_<16hex>_agent` and `Local\NIK_<16hex>_wd`
+
+## IOCs
+
+### SHA256
 
 | SHA256                                                       | C2                             | Threatray Analyses                                           |
 | ------------------------------------------------------------ | ------------------------------ | ------------------------------------------------------------ |
@@ -16,14 +41,14 @@
 | `0fb93dbb9525004f9e5b1ee4bcd6b6638700bee576413e955c8c96292fa964ee` | 2.26.51.12                     | [Link](https://reports.threatray.com/6d26857f-8f8e-4c75-8cd2-c97696562b5c) |
 | `ae38f1181c9dd0db7224d6023e335eb2cdabb0f441906d14ffba8602b7abca3c` | 87.120.196.120                 | [Link](https://reports.threatray.com/f609d565-5582-47a5-a66c-2b0ee7d6069e) |
 
-## Network indicators
+### Network indicators
 
 | C2               | ASN                                    | Country | Certificate                                                  |
 | ---------------- | -------------------------------------- | ------- | ------------------------------------------------------------ |
 | `2.26.49.181`    | AS215439 Play2go International Limited | DE      | `CN=2.26.49.181` (SHA256 `750872a67ceb2adbe1e31340acabc6574aa9ebbcfe8acaad9ffe05301eca21dc`) |
 | `191.44.109.125` | AS198550 Node Host Limited             | GB      | Same certificate                                             |
 
-## Host indicators
+### Host indicators
 
 | Indicator                                                    | Type             |
 | ------------------------------------------------------------ | ---------------- |
