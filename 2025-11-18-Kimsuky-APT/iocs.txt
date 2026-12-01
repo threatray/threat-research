@@ -2,11 +2,11 @@ Kimsuky APT
 
 Published: 2025-11-18
 
-References:
-
+REFERENCES:
 - https://x.com/ThreatrayLabs/status/1990797174469198029
 - https://www.linkedin.com/posts/kimsuky-httpspy-memloaderabrv2-share-7396574640724234240-Mbgd/
 
+SUMMARY:
 Kimsuky APT Activity Update
 We’ve been tracking the evolution of Kimsuky’s tooling, and based on our findings, we established the following approximate timeline:
 
@@ -23,6 +23,9 @@ A new loader version, Memloader_V3, surfaced, reported by @GenThreatLabs, alongs
 
 - Note 2: These families have been tracked under different names across the community due to their evolving codebases. Using our code similarity engine, we consolidated them into four families. We opted to use the internal names embedded in the binaries, which helped us more accurately track and cluster the payloads.
 
+We crafted YARA rules to hunt for the Golang dropper and Memloader.
+
+IOCS:
 000e2926f6e094d01c64ff972e958cd38590299e9128a766868088aa273599c7 (GoDropper)
 123aefe0734da130b475bfdad6c3ebe49688569ab8310e71ec5252ec46cb67eb (GoDropper)
 6bc272a88d1eec9d561c09920e42793bb4c3d29b4da0fa57c553c4f9be28bafd (GoDropper)

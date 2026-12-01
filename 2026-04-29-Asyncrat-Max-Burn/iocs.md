@@ -3,8 +3,9 @@
 Published: 2026-04-28
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2049143187847950710
+
+## Summary
 
 We uncovered a new AsyncRAT strain experimenting with ransomware-style functionality.
 
@@ -17,6 +18,8 @@ Importantly, the ransomware component does not appear fully operational. The cod
 We also identified several additional simulation functions for mass encryption, credential theft, mining, screenshots, and noisy command execution — indicating active feature testing or attempts to probe detection engines.
 
 We’ll keep watching.
+
+## IOCs
 
 ### Samples
 

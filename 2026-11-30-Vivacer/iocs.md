@@ -3,9 +3,10 @@
 Published: 2026-11-30
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2127410355961774532
 - https://www.linkedin.com/feed/update/urn:li:activity:7533175807188426752
+
+## Summary
 
 We discovered Vivacer, a malware toolset combining loaders with a Rust infostealer targeting browser data, credentials and local secrets (https://reports.threatray.com/d4f20986-3668-4162-ad4d-70b678567382). We tracked hundreds of related samples, uncovering a development trail that appears to reflect agent-assisted loader development and testing.
 
@@ -28,7 +29,9 @@ The stealer itself has a broad collection scope:
 
 Results are packaged into fast/full encrypted RAR archives, with Gofile/Catbox delivery and Telegram reporting or relay infrastructure. Recent runs contact a dedicated Cloudflare Workers relay; newer builds also introduce structured secrets-collection manifests and additional archive-integrity checks.
 
-**SHA256**
+## IOCs
+
+### SHA256
 
 | SHA256                                                       | First seen in VT | Category        | Variant                                 | Report                                                       |
 | ------------------------------------------------------------ | ---------------- | --------------- | --------------------------------------- | ------------------------------------------------------------ |
@@ -52,13 +55,13 @@ Results are packaged into fast/full encrypted RAR archives, with Gofile/Catbox d
 | `c100421595f514dced9cb78b7faebe2143209f28074e2ab0c28749e86b32a9d0` | 2026-11-27       | Loader          | Rust — Synthetic input / production URL | [Link](https://reports.threatray.com/104e189b-e983-46b2-81f4-efa097d56cff) |
 | `93f9a77e192ced827bb06bb575d5dfba40368bbaeec1aed7620a876ead859ec4` | 2026-11-27       | Stealer payload | Rust EXE                                | [Link](https://reports.threatray.com/2ae42cfa-1283-4544-a749-c92f6411ca04) |
 
-**Network indicators**
+### Network indicators
 
 | Indicator                                                   | Role           |
 | ----------------------------------------------------------- | -------------- |
 | `vivacer-telegram-relay[.]vivacer-cb76c461[.]workers[.]dev` | Telegram relay |
 
-**Host artifacts**
+### Host artifacts
 
 | Indicator                                                    | Role                               |
 | ------------------------------------------------------------ | ---------------------------------- |
@@ -70,7 +73,7 @@ Results are packaged into fast/full encrypted RAR archives, with Gofile/Catbox d
 | `vvc_vivacer-report-fast.rar` / `vvc_vivacer-report-full.rar` | Earlier fast/full report archives  |
 | `.vivacer-organized.json`                                    | Output organization manifest       |
 
-**Strings**
+### Strings
 
 | String                          | Description                                 |
 | ------------------------------- | ------------------------------------------- |

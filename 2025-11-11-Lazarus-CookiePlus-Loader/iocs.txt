@@ -2,10 +2,10 @@ Lazarus CookiePlus Loader
 
 Published: 2025-11-11
 
-References:
-
+REFERENCES:
 - https://x.com/ThreatrayLabs/status/1988249687204282520
 
+SUMMARY:
 A couple of weeks ago, @ESETresearch reported a new DreamJob campaign by Lazarus APT.
 
 We analyzed the loaders masquerading as legitimate libraries and found code overlaps with the CookiePlus loader used by Lazarus last year (reported by @Securelist).
@@ -14,6 +14,7 @@ Using our clustering capabilities, we found just one function that was shared ac
 
 We retrohunted for this function and found more related samples, some previously reported by @malwrhunterteam.
 
+IOCS:
 742dffa013cf70348bc2c176988944ff6fa60b8e02c6c69f4f8fdd04209a31f1
 95dc085b0fea4a8d80df11ba1409a2df89ca97d980ba3dcf8e90d31e9d3fd533
 6f9b79c20330a7c8ade8285866e5602bb86b50a817205ee3c8a466101193386d

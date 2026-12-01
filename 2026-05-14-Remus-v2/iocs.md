@@ -3,8 +3,9 @@
 Published: 2026-05-14
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2054882244641042902
+
+## Summary
 
 We discovered a new iteration of REMUS through Threatray’s code reuse capabilities.
 
@@ -23,6 +24,10 @@ The updated iteration introduces several packaging and delivery changes:
 The progression from earlier REMUS samples reflects a clear effort to improve stealth, complicate tracking, and harden the malware against analysis.
 
 Sample analysis report: https://reports.threatray.com/92b8b4ae-c913-4c63-8f7f-b80f05813672
+
+## IOCs
+
+### Samples
 
 | **First Seen** | **SHA256** | **C2** |
 | --- | --- | --- |

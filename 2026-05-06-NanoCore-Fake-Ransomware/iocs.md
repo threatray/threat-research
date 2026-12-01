@@ -3,8 +3,9 @@
 Published: 2026-05-06
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2052026376547430470
+
+## Summary
 
 What initially looked like a new NanoCore RAT variant turned out to be something unusual: a NanoCore-branded RAT with experimental ransomware features — distributed under different names, but sharing the same broken crypto and even the same Satoshi wallet as the “ransom” address. @Threatray’s code similarity engine helped connect the dots.
 
@@ -13,6 +14,10 @@ The “ransomware” component appears non-functional. The BTC wallet 1A1zP1eP5Q
 Code similarity revealed a cluster of .NET samples from the same author under namespaces like ExtremeMalware, ExtremeRansomwareBotnet, and HighlyDetectableMalware — all reusing the same flawed crypto and ransom note. Indicators include an EventLog source named RansomwareSimulation, .encrypted files containing the literal string "FAKE", and beacons to AV test domains like wicar[.]org and zeltser[.]com.
 
 This points to a single development effort with reused components across multiple samples.
+
+## IOCs
+
+### Samples
 
 | **Compile (UTC)**   | **SHA256**                                                   | **Class**                 | **C2**                              | **AES key**                                   | **AES IV**                 |
 | ------------------- | ------------------------------------------------------------ | ------------------------- | ----------------------------------- | --------------------------------------------- | -------------------------- |

@@ -3,10 +3,11 @@
 Published: 2026-06-25
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2070172299227959461
 - https://www.linkedin.com/feed/update/urn:li:activity:7475938777639800832
 - https://www.threatray.com/blog/kuinaextractor-six-months-of-a-rust-infostealers-evolution
+
+## Summary
 
 We tracked an undocumented Rust infostealer — KuinaExtractor — across six months of development.
 
@@ -26,7 +27,9 @@ Two side experiments ran in parallel and were abandoned:
 
 We linked the family through code similarities and the artefacts the developer kept reusing — shared mutexes, build-host paths, Telegram handles — which also tied the parallel codebases back to the same author.
 
-Full analysis, IOCs and YARA rule: https://www.threatray.com/blog/kuinaextractor-six-months-of-a-rust-infostealers-evolution
+## IOCs
+
+### Samples
 
 | First Seen | SHA256 | C2 |
 | --- | --- | --- |

@@ -3,8 +3,9 @@
 Published: 2026-07-16
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2077740033348702553
+
+## Summary
 
 We're tracking a new Go-based infostealer we call VeilStealer — named after the VEIL_RUN / RunVeil markers embedded in the binaries.
 
@@ -20,7 +21,9 @@ Exfiltration goes to a hardcoded Discord webhook. We discovered 11 samples via o
 
 Sample analysis: https://reports.threatray.com/68ce7670-8dbc-4039-ae18-dc57b8886ada
 
-**Samples (SHA256)**
+## IOCs
+
+### Samples (SHA256)
 
 | SHA256                                                       | First seen (VT, UTC) |
 | ------------------------------------------------------------ | -------------------- |
@@ -35,7 +38,7 @@ Sample analysis: https://reports.threatray.com/68ce7670-8dbc-4039-ae18-dc57b8886
 | `7dcc113684fe5bd9355866a59f4a901929ff5d07fb47a05d6c186d1e7b3f444f` | 2026-06-30 11:43     |
 | `ff99e0fbf4bffe07738630833155fccb0775deb29cf8e0d02a5019362072a9f5` | 2026-06-30 12:45     |
 
-**Host / Network**
+### Host / Network
 
 | IOC                                                          | Type         | Context                                                      |
 | ------------------------------------------------------------ | ------------ | ------------------------------------------------------------ |

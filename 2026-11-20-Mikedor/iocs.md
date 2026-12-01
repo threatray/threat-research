@@ -3,8 +3,9 @@
 Published: 2026-11-20
 
 References:
-
 - https://x.com/ThreatrayLabs/status/2123770842874007890
+
+## Summary
 
 In May, akajhon reported Mikedor, a Go RAT associated with targeting Brazilian financial infrastructure: hxxps://akajhon[.]github[.]io/rascunhos/2026-05-20-Mikedor-Campaign/
 
@@ -19,15 +20,9 @@ Our findings include:
 - Both 32-bit and 64-bit variants
 - Samples signed with EV certificates issued to Hangzhou Onar Technology Co., Ltd. and MARQUEE AUDIO VISUAL LIMITED
 
-Additional C2 domains observed in related samples:
-- cache-provider[.]com — 34 samples
-- mainsearchtools[.]com
-- developdatum[.]com
-- swiftops7[.]com
-- nexttools2022[.]com
-- workstation0422[.]com
+## IOCs
 
-# Samples
+### Samples
 
 | SHA256                                                       | First seen in VT | Lure                                                         | C2                                        | Report                                                       |
 | ------------------------------------------------------------ | ---------------- | ------------------------------------------------------------ | ----------------------------------------- | ------------------------------------------------------------ |
@@ -92,7 +87,7 @@ Additional C2 domains observed in related samples:
 | bb0e4bb5a6f691438a6e60480c700b4fe7195ec4b13b1d6aaa952e3e651db570 | 2026-11-15       | Adobe ARM Service (`AdobeARMservice_x86.exe`)                | localhost (real C2 not observed)          | [Link](https://reports.threatray.com/9a93f3d6-6b49-4993-aedc-29ab0105ff28) |
 | fe9829f1c102a79b4ca33c8c8bda8ef2236dc94c6d1de88249c89e82681adc8c | 2026-11-16       | Zscaler Client Connector (`ZSATunnel_x86.exe`), EV-signed    | localhost (real C2 from env var URSPLUNK) | [Link](https://reports.threatray.com/2d9e1f05-59c7-43d7-8cc3-e67ac11b1a7b) |
 
-# C2
+### C2
 
 | Domain                | Samples contacting it | Note                                                         |
 | --------------------- | --------------------- | ------------------------------------------------------------ |
@@ -103,7 +98,7 @@ Additional C2 domains observed in related samples:
 | nexttools2022[.]com   | 1                     |                                                              |
 | workstation0422[.]com | 1                     | Behind Cloudflare                                            |
 
-# Host
+### Host
 
 | Indicator                                                    | Type                          |
 | ------------------------------------------------------------ | ----------------------------- |
