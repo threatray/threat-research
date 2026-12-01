@@ -1,3 +1,23 @@
+# AsyncRAT Max Burn
+
+Published: 2026-04-28
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2049143187847950710
+
+We uncovered a new AsyncRAT strain experimenting with ransomware-style functionality.
+
+The variant, ASYNCRAT MAX BURN ULTRA v0.7.0, contains simulated file-encryption routines, test destructive commands, and shared infrastructure across multiple related samples.
+
+Using our code similarity engine, we traced the earliest activity back to early April 2026 and linked 23 samples sharing the same configuration.
+
+Importantly, the ransomware component does not appear fully operational. The code encrypts only specific test files in predefined directories, strongly suggesting these features are still in development or being used for experimentation.
+
+We also identified several additional simulation functions for mass encryption, credential theft, mining, screenshots, and noisy command execution — indicating active feature testing or attempts to probe detection engines.
+
+We’ll keep watching.
+
 ### Samples
 
 | **First Seen** | **SHA256** | **C2** |

@@ -1,3 +1,25 @@
+# NIKRAT
+
+Published: 2026-10-30
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2116194139003875407
+
+Following Cisco @TalosSecurity NIK C2 report (hxxps://blog[.]talosintelligence[.]com/nik-c2-new-ai-enabled-framework), we found additional samples and indicators. We previously featured this Go-based Windows RAT as NIKRAT in September’s ThreatrayTuesday tweet: https://reports.threatray.com/9336fae5-c3d3-4dda-99e9-b3fb8025d3de
+
+Our analysis identified two additional C2 addresses:
+- 2.26.49[.]181
+- 191.44.109[.]125
+
+Both addresses are associated with the same self-signed TLS certificate, with serial number:
+ 7a47dbb89a7dbe9f33d9d6d5d3c04ca9bae6fbff
+
+We also found additional host indicators:
+- Commands to create a NIKGuardian scheduled task that launches NetworkGuard.vbs every minute
+- A registry Run value named NIKClient
+- Mutex names matching Local\NIK_<16hex>_agent and Local\NIK_<16hex>_wd
+
 ## SHA256
 
 | SHA256                                                       | C2                             | Threatray Analyses                                           |

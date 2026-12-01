@@ -1,3 +1,20 @@
+OceanLotus Loader
+
+Published: 2025-10-30
+
+References:
+
+- https://x.com/ThreatrayLabs/status/1983914482876248459
+
+Hunting Tip
+You can hunt for OceanLotus (APT32) loader using their custom API hashing algorithm.
+
+OceanLotus group has been using this loader since at least one year in various DLL side-loading attacks.
+
+The API hashing algorithm is a modified djb2 algorithm with custom seed and character uppercase conversion.
+
+We retrohunted with Threatray and confirmed that this  API hashing routine is unique and shared among all the samples of this loader.
+
 d406aef11220947f6fe579a1eb7ef44b57a695b7927c72122a5906704ea0d5c4
 fb0ef430bc3212904e567773ea75104fef91327226a383370dfcb2cfa1bcca44
 bebff4ad0ee92adbcadb1dcea5ca1f2ac5fc4fb2f61e7157301b977ff4e885f5

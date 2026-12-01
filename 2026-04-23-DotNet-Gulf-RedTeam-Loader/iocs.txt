@@ -1,3 +1,24 @@
+.NET Gulf RedTeam Loader (PhantomCLR)
+
+Published: 2026-04-23
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2047281707150094374
+- https://www.linkedin.com/feed/update/urn:li:activity:7453049907407556608
+
+Last week, @CyfirmaR reported a new operation dubbed PhantomCLR, which utilizes a sophisticated .NET loader that abuses AppDomainManager hijacking.
+
+Despite heavy obfuscation and garbage code, our code-similarity engine identified that this loader is actually an upgraded variant of the .NET loader reported by @TrellixARC in June 2025 as part of a red-team engagement.
+
+Both variants share core mechanisms, including a JIT-trampoline shellcode executor, brute-force IV derivation loop, char-swap preprocessor for payload decryption, and a prime-sieve sandbox gate.
+
+However, the new variant upgrades string decryption to base64 + XOR, adds a GZip decompression layer over the payload, and refines the JIT-trampoline execution to be stealthier by removing a hardcoded byte sequence in favor of direct delegate invocation.
+
+This technical evolution is paired with an expanding target landscape. Trellix originally observed the loader targeting the oil and gas sectors, while Cyfirma’s recent sample utilized a Saudi Ministry of Finance lure.
+
+By retrohunting for this threat, we uncovered additional campaigns from late last year featuring Gulf-themed lures. The fact that this framework remained actively deployed for 10 months following the initial Trellix disclosure strongly suggests we are looking at an operator serving multiple Gulf clients on an ongoing basis, rather than a single, isolated red-team engagement.
+
 5d784d3ca02ab0015b028f34aa54bc8c50db39f9671dc787bc2a84f0987043b2 (first seen: 2026-04-03) → lure: Saudi Ministry of Finance
 e85616b2d9c717eb99269c441a1c51822d4e817ecb421426e33f63357760ec2e (first seen: 2025-10-09) → lure: Saudi  Tawuniyah Insurance
 6795b2aec2a3771f6cc02ca11c8f598ce96cea2d11fc5a7c797935b1b7039e19 (first seen: 2025-08-12) → lure: Kuwait Fire Service Directorate

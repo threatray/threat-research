@@ -1,3 +1,33 @@
+# Vivacer
+
+Published: 2026-11-30
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2127410355961774532
+- https://www.linkedin.com/feed/update/urn:li:activity:7533175807188426752
+
+We discovered Vivacer, a malware toolset combining loaders with a Rust infostealer targeting browser data, credentials and local secrets (https://reports.threatray.com/d4f20986-3668-4162-ad4d-70b678567382). We tracked hundreds of related samples, uncovering a development trail that appears to reflect agent-assisted loader development and testing.
+
+The explicit experiment trail is in the loaders and their controls:
+- Multiple languages: predominantly Rust, alongside C, Go and Zig implementations.
+- Explicit experiment labels: embedded build paths include config-matrix-production-input-synthetic-url, isolate-real-mirror-host-only and direct-seed-sweep. Alongside numbered detection-ablation-static-refine batches, these names expose input/URL isolation tests, seeded rebuilds and successive refinements. https://reports.threatray.com/13456cad-460c-4aa6-a6d0-134628f8f9e9
+- Rapid submission cycles: related variants appear on VirusTotal minutes—and sometimes less than a minute—apart.
+- Targeted binary changes: variants retain identical executable .text bytes while changing other sections. API-labelled variants remove individual Windows API names from their parsed imports.
+- Variable detection: related loader builds range from substantial AV detection to 0 detections on VirusTotal.
+
+Together, the language diversity, experiment-labelled builds and rapid iteration suggest coding-agent assistance in developing loader variations and testing detection outcomes.
+
+The stealer itself has a broad collection scope:
+- Chromium- and Firefox-family passwords, cookies, autofill, history and profile data, with a bundled ChromElevator helper for Chromium app-bound collection. https://reports.threatray.com/6a583ef2-00a7-437c-ad2d-7f02596a4c33
+- Windows Credential Manager, Discord tokens, Telegram sessions, gaming accounts and application credentials, including FileZilla, WinSCP and MobaXterm targets.
+- Local cryptocurrency-wallet data, including Exodus, Electrum, Atomic, Coinomi and Ledger/Trezor application directories.
+- Developer and cloud secrets: SSH, Git credentials, GitHub CLI, AWS, Azure, Google Cloud, Kubernetes and Docker configuration.
+- AI-tool credentials and configuration, including Claude Code, OpenAI, Cursor and Windsurf. Newer builds add target markers for Gemini CLI, Hugging Face tokens, Kimi, GPT4All, Jan, AnythingLLM and LM Studio’s cache.
+- Screenshots, webcam capture, keylogging, system information, public IP and hardware identifiers.
+
+Results are packaged into fast/full encrypted RAR archives, with Gofile/Catbox delivery and Telegram reporting or relay infrastructure. Recent runs contact a dedicated Cloudflare Workers relay; newer builds also introduce structured secrets-collection manifests and additional archive-integrity checks.
+
 **SHA256**
 
 | SHA256                                                       | First seen in VT | Category        | Variant                                 | Report                                                       |

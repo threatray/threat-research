@@ -1,3 +1,32 @@
+# Mikedor
+
+Published: 2026-11-20
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2123770842874007890
+
+In May, akajhon reported Mikedor, a Go RAT associated with targeting Brazilian financial infrastructure: hxxps://akajhon[.]github[.]io/rascunhos/2026-05-20-Mikedor-Campaign/
+
+In November, Rogue Authority @SquiblydooBlog  analysed a backdoor disguised as Zscaler, signed with an EV certificate issued to MARQUEE AUDIO VISUAL LIMITED: hxxps://rogueauthority[.]org/signed-fake-zscaler-tunnel-go-backdoor
+
+Our code reuse analysis connects the two. We identified 13 matching malware functions between the fake Zscaler backdoor (https://reports.threatray.com/2d9e1f05-59c7-43d7-8cc3-e67ac11b1a7b) and the May Mikedor sample (https://reports.threatray.com/29db583c-39ee-4c11-87dd-d86eefa0a039). Retrohunting expanded the investigation to at least 60 Mikedor-linked samples.
+
+Function and package names vary across these samples. The fake Zscaler executable contains names such as main.hashtag and main.streakTunnel, while a 32-bit Mikedor variant uses random-looking names under github[.]com/cepakikot/internal/ziba. Comparing the underlying code reveals the connection.
+
+Our findings include:
+- Samples impersonating Lenovo Vantage, SAP Business One, Samsung Magician, Corsair iCUE and FortiClient
+- Both 32-bit and 64-bit variants
+- Samples signed with EV certificates issued to Hangzhou Onar Technology Co., Ltd. and MARQUEE AUDIO VISUAL LIMITED
+
+Additional C2 domains observed in related samples:
+- cache-provider[.]com — 34 samples
+- mainsearchtools[.]com
+- developdatum[.]com
+- swiftops7[.]com
+- nexttools2022[.]com
+- workstation0422[.]com
+
 # Samples
 
 | SHA256                                                       | First seen in VT | Lure                                                         | C2                                        | Report                                                       |

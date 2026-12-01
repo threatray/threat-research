@@ -1,3 +1,36 @@
+# Ky9Agent
+
+Published: 2026-11-12
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2120871740024684884
+- https://www.linkedin.com/feed/update/urn:li:activity:7529174212188545024
+
+We analyzed Ky9Agent, an all-in-one .NET malware toolkit with samples first seen on October 20. Its agent combines remote access, data collection, LAN/USB spreading and destructive commands. We also found it packaged alongside a modified r77 rootkit.
+
+The agent reads an appended JSON configuration marked by KY9CFG01, including its C2 address, port and persistence settings. Some variants add optional anti-VM checks and command restrictions.
+
+Our analysis identified several notable capabilities:
+
+- Spreading: scans the local /24 for SMB hosts, attempts to copy itself to administrative shares such as ADMIN$\Temp\win<hex>.exe, and launches remote scheduled tasks, first trying SYSTEM privileges. It also includes removable-drive spreading with executable and shortcut lures.
+
+- Data collection: targets browser credentials, cookies, saved payment-card data, Discord tokens and Wi-Fi profiles. It can capture webcam images, discover wallet files and retrieve files remotely.
+
+- Persistence: uses multiple autostart mechanisms, including Run/RunOnce keys and the Startup folder. Artifacts include WindowsDriverHost, WindowsDriverHostHost and RuntimeHost.exe. When elevated, it attempts to add Defender path exclusions.
+
+- Destructive commands: includes file encryption with .nova or .rainbow as the default extension, depending on the variant. A separate command can overwrite the MBR with a boot sector containing “master boot record owned by ky9”.
+
+- Rootkit bundle: MasonRootkit.exe contains an r77-derived native rootkit and a Ky9Stub-packed agent. The rootkit uses Mason in its hiding prefix and artifacts such as Masoncontrol_redirect64 and HKLM\SOFTWARE\Masonconfig (https://reports.threatray.com/e700c05d-566e-4f2a-8e35-ab692caa1ebe).
+
+The accompanying Ky9Stub crypter decrypts the agent and invokes it through .NET’s Assembly.Load. Hunting markers include KY9_STUB_DEBUG, KY9CFG, KY9DROP and ky9_stage.log.
+
+Recovered agent configurations reference three external raw-TCP C2 addresses:
+31.57.97[.]166 (https://reports.threatray.com/be4a1433-bfd8-415b-9dc9-f8ad0c6f65b8)
+82.47.102[.]160 (https://reports.threatray.com/a6546f20-d33a-4b6c-b694-2c1bf940f02f)
+82.47.102[.]67 (https://reports.threatray.com/d07d9d05-d176-4169-a6a7-a95fed974222).
+The first uses ports 1234, 3434, 4455 and 5559; the others use 1417 and 2323, respectively.
+
 ## Network
 
 | C2              | Ports            |

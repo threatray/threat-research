@@ -1,3 +1,19 @@
+# NanoCore Fake Ransomware
+
+Published: 2026-05-06
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2052026376547430470
+
+What initially looked like a new NanoCore RAT variant turned out to be something unusual: a NanoCore-branded RAT with experimental ransomware features — distributed under different names, but sharing the same broken crypto and even the same Satoshi wallet as the “ransom” address. @Threatray’s code similarity engine helped connect the dots.
+
+The “ransomware” component appears non-functional. The BTC wallet 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa is Satoshi’s genesis address. The hardcoded AES IV NanoCoreIV67890 is 15 bytes (AES requires 16), so the encryption routine fails under standard execution. The contact email nanocore@onion[.]com also doesn’t resolve.
+
+Code similarity revealed a cluster of .NET samples from the same author under namespaces like ExtremeMalware, ExtremeRansomwareBotnet, and HighlyDetectableMalware — all reusing the same flawed crypto and ransom note. Indicators include an EventLog source named RansomwareSimulation, .encrypted files containing the literal string "FAKE", and beacons to AV test domains like wicar[.]org and zeltser[.]com.
+
+This points to a single development effort with reused components across multiple samples.
+
 | **Compile (UTC)**   | **SHA256**                                                   | **Class**                 | **C2**                              | **AES key**                                   | **AES IV**                 |
 | ------------------- | ------------------------------------------------------------ | ------------------------- | ----------------------------------- | --------------------------------------------- | -------------------------- |
 | 2026-04-02 11:01:43 | `9a0fae730da6f96a1fba41e223e713b5d5a7b3ffa094839faf68391e779d9eaa` | `HighlyDetectableMalware` | `xoilaczzqipxt.tv`                  | –                                             | –                          |

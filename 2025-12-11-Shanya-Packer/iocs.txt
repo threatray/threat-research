@@ -1,3 +1,20 @@
+Shanya Packer
+
+Published: 2025-12-11
+
+References:
+
+- https://x.com/ThreatrayLabs/status/1999089911840887272
+- https://www.linkedin.com/feed/update/urn:li:activity:7406260515431145472
+
+Last week, @SophosXOps reported a new packer/crypter called Shanya (aka ArmillariaLoader by @ciphertech).
+
+We hunted for this packer across our dataset and identified several early, previously unreported samples. The earliest sample observed in the wild dates back to December 2024, which aligns with the underground promotions for this packer toward the end of 2024 (as noted by @SophosXOps).
+
+Some of the unreported Shanya samples we observed were dropping families such as SmokeLoader, NightshadeC2, and Vidar.
+
+Due to the heavy obfuscation of this packer, we clustered the samples using our code similarity engine and identified the custom API hashing function as a strong hunting artifact.
+
 ec20550754890947272134381fe1835e31d40c84d5b696eec35d53355ddb9d3f -> SmokeLoader
 6d2ecf5fd4645d4b83401d08dae2e4582bdc0b8162c711edc0de51b9884a883a -> Vidar
 0f9159e63431423e90e2404b8a26da5ec6dbaf819e0f15658c57bb44b9ff1d4f -> StealC 

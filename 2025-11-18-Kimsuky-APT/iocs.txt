@@ -1,3 +1,28 @@
+Kimsuky APT
+
+Published: 2025-11-18
+
+References:
+
+- https://x.com/ThreatrayLabs/status/1990797174469198029
+- https://www.linkedin.com/posts/kimsuky-httpspy-memloaderabrv2-share-7396574640724234240-Mbgd/
+
+Kimsuky APT Activity Update
+We’ve been tracking the evolution of Kimsuky’s tooling, and based on our findings, we established the following approximate timeline:
+
+- May 2024
+A new Golang dropper, reported by CyberArmor, was observed deploying HttpSpy backdoor.
+
+- March 2025
+Introduction of Memloader_V2, an intermediate loader reported by @RedDrip7. This loader was delivered by the Golang dropper. We could not obtain the next-stage payload, but we suspect it to be HttpSpy.
+
+- September 2025
+A new loader version, Memloader_V3, surfaced, reported by @GenThreatLabs, alongside a new backdoor, HttpTroy, which shares code similarities with HttpSpy.
+
+- Note 1: We identified multiple variants of the HttpSpy backdoor with varying code structures and obfuscation levels, complicating tracking. We also observed functional overlap between HttpTroy and older HttpSpy samples (the former exhibiting even heavier obfuscation).
+
+- Note 2: These families have been tracked under different names across the community due to their evolving codebases. Using our code similarity engine, we consolidated them into four families. We opted to use the internal names embedded in the binaries, which helped us more accurately track and cluster the payloads.
+
 000e2926f6e094d01c64ff972e958cd38590299e9128a766868088aa273599c7 (GoDropper)
 123aefe0734da130b475bfdad6c3ebe49688569ab8310e71ec5252ec46cb67eb (GoDropper)
 6bc272a88d1eec9d561c09920e42793bb4c3d29b4da0fa57c553c4f9be28bafd (GoDropper)

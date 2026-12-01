@@ -1,3 +1,29 @@
+# REMUS v2
+
+Published: 2026-05-14
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2054882244641042902
+
+We discovered a new iteration of REMUS through Threatray’s code reuse capabilities.
+
+Recent samples show improvements in OPSEC and obfuscation while preserving the same core functionality and infrastructure design.
+
+The new samples still share multiple components with earlier REMUS variants:
+- Same ChaCha20 config structure (expand 32-byte k anchor + 256-bit key + UTF-16LE C2 URL)
+- Same EtherHiding-style C2 resolution via eth[.]llamarpc[.]com
+- Same HTTP exfiltration header (application/x-www-form-urlencoded), re-obfuscated with a new XOR key
+
+The updated iteration introduces several packaging and delivery changes:
+- Added DLL sideloading via a fake MpClient.dll alongside the existing standalone EXE delivery
+- Switched to Authenticode-signed payloads using stolen certificates (Walmart, iTunes, freecodecamp[.]org, others)
+- Removed the "# REMUS LOG" self-identification string and build timestamp that previously made REMUS samples easy to track
+
+The progression from earlier REMUS samples reflects a clear effort to improve stealth, complicate tracking, and harden the malware against analysis.
+
+Sample analysis report: https://reports.threatray.com/92b8b4ae-c913-4c63-8f7f-b80f05813672
+
 | **First Seen** | **SHA256** | **C2** |
 | --- | --- | --- |
 | 2026-04-26 | `119722e6e370e280de412860f429a037caf0d86d19d88100510423334638ea1b` | `iuta.today:8521` **(EH)** |

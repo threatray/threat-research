@@ -1,3 +1,42 @@
+# SparroWocky
+
+Published: 2026-09-17
+
+References:
+
+- https://x.com/ThreatrayLabs/status/2100595496318329275
+- https://www.linkedin.com/feed/update/urn:li:activity:7506361472307044352
+
+We recovered five SparroWocky payloads, four of them previously unreported — including a variant not covered in @ESETresearch’s writeup: it drops the Mbed TLS stack entirely and communicates with its C&C using DNS over port 53.
+
+SparroWocky is FamousSparrow's new flagship backdoor, replacing SparrowDoor: hxxps://www[.]welivesecurity[.]com/en/eset-research/beware-sparrowock-backdoor-bites-commands-catch/
+
+The backdoor itself never touches disk. Instead, it is reflectively loaded from an encrypted .dat container with the MZ and PE magic values stripped. So we hunted the container rather than the implant.
+
+ESET documented its layout: a 4-byte magic (0x11328712), config size, payload size, followed by a 16-byte RC4 key. Decrypting the payload with the key at offset 12 and restoring the stripped PE magic values recovers the backdoor.
+
+Of the five payloads we recovered, one was documented by ESET. The other four were previously unreported and revealed three new C&C IPs — plus the first domain-based C&C seen for this family.
+
+e0b6f8535e19f0a4938e3317de0c4493ecea17aa906fd0454805ba2086cbf3a8 (reported by ESET)
+d08e09a17df22fb39838dcc9e99756830ef5175bc9e03d615adf979dc85ed052
+4e8a3ca7be64c7d546598483bcf0f16023c1cac5506f400ba736c6b42daf1d73 (DNS variant)
+ef9e3e831b736b79561abeb4acf5acbb154b406ea245498a03f55715fc6bc73b
+bb284f7977fc0251274f6188d6dd64d1bc95004a00b9ba7c8420a2c0f461ebf1
+
+38.54.45[.]155
+38.54.89[.]158
+77.111.101[.]153
+.files.seosnskorea[.]com
+
+The most interesting find is the DNS variant.
+4e8a3ca7 retains the core SparroWocky implementation — same container format, reflective PE loader, and inline-hook engine — but changes its configuration and C&C communication.
+
+Instead of the tab-separated config, it uses a length-prefixed TLV structure. It targets a domain rather than a bare IP and replaces Mbed TLS with a DNS client subsystem communicating over port 53.
+
+Sample report: https://reports.threatray.com/abf0f8c6-6270-49a5-8ab7-e9f1746c35a0
+
+We also recovered four previously unreported loaders. All four are patched copies of the same legitimate WinFsp DLL, in two build groups — one pair keeps the original six sections, the other adds an .idata section rebuilt over the Authenticode signature. Each patches a different region of .text and redirects the PE entry point into it.
+
 **Backdoors and containers**
 
 | First seen | Compiled | Container | Backdoor | C&C | Variant | Analysis report |
