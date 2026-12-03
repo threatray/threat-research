@@ -1,5 +1,11 @@
 # WC2RAT
 
+Published: 2026-12-03
+
+References:
+- https://x.com/ThreatrayLabs/status/2128488631274729655
+- https://www.linkedin.com/feed/update/urn:li:share:7534254326035169280/
+
 ## Summary
 
 We discovered **WC2RAT**, a Windows remote-access trojan that steals credentials and collects session data from **LINE, the messaging app**. Its built-in tooling targets login tokens and encryption-key material on the victim’s device, then packages them for transfer.
