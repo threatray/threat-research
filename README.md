@@ -11,6 +11,7 @@ All rules provided are subject to the Detection Rule License (DRL) found in `LIC
 ## Contents
 
 - [ThreatrayTuesday](./ThreatrayTuesday/) — weekly IoC lists of newly observed malware families, one file per week
+- [WC2RAT](./2026-12-03-WC2RAT/readme.md) — Windows RAT with an integrated LINE session exporter, credential theft and remote-control capabilities.
 - [Vivacer](./2026-11-30-Vivacer/iocs.md) — Malware toolset of loaders and a Rust infostealer, with traces of agent-assisted loader development.
 - [Mikedor](./2026-11-20-Mikedor/iocs.md) — Go RAT with a new campaign of 60+ builds and code shared with a fake Zscaler tunnel backdoor.
 - [Ky9Agent](./2026-11-12-Ky9Agent/iocs.md) — Builder-generated .NET RAT and stealer kit with LAN/USB worm, locker and r77-based rootkit.
