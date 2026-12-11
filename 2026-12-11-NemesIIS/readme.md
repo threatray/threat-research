@@ -2,9 +2,10 @@
 
 Published: 2026-12-11
 
-## References
-
-- [Inside the malware deployed through NemesIIS](https://www.threatray.com/blog/inside-the-malware-deployed-through-nemesiis)
+References:
+- https://www.threatray.com/blog/inside-the-malware-deployed-through-nemesiis
+- https://x.com/ThreatrayLabs/status/2131454089439350851
+- https://www.linkedin.com/feed/update/urn:li:activity:7537219949505761281/
 
 ## Summary
 
