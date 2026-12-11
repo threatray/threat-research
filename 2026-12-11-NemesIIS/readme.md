@@ -55,7 +55,7 @@ NemesIIS exploitation has brought backdoors, security-disabling tools and ransom
 | RustAVKiller | Driver SHA-256 | `f83560719a0054cb9911811372d0fcb2d8b3704d30c5503cd0aeeccda3dc6b4b` | Driver with biontdrv.pdb marker embedded in December core | — | — |
 | RustAVKiller | SHA-256 (memory image) | `23102658b120fe638274e2e4f0205901783674c54f6bf5099b7319d5423fb229` | April AV-killer core | — | — |
 | RustAVKiller | SHA-256 (memory image) | `eef1ca2ae270e90fbe28f659bc1336de10d200966a40ef310d2c25935ebfb8e8` | December AV-killer core | — | — |
-| RustAVKiller | SHA-256 (memory image) | `42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7` | December in-memory mapper | — | — |
+| RustAVKiller | SHA-256 | `42f6ad2519861fa5a4b95ec8bebc6f37c600c6f68acccb1410e0becf990603c7` | December decrypted mapper DLL (memory_loader.dll; dropped as tmp&lt;hex&gt;.tmp) | — | [Link](https://reports.threatray.com/51666c0b-42b5-42ca-bb4c-4524297bf51c) |
 | TDGate | Domain | `888317[.]xyz:443` | Configured primary endpoint in four Windows builds | — | — |
 | TDGate | URL | `hxxps://td-pool-01.f1push-eino.workers[.]dev/pool` | TDGate bootstrap infrastructure | — | — |
 | TDGate | URL | `hxxp://149.104.111[.]71/nw.exe` | TDGate Windows payload delivery | — | — |
@@ -78,3 +78,14 @@ NemesIIS exploitation has brought backdoors, security-disabling tools and ransom
 | WeaXOR | SHA-256 | `70d8275a4e3f8b3d99d3b3397d108087e96ac8902cc5eb6a75c05a0ea8ccd87d` | K7 WeaXOR reference | 2026-07-15 | [Link](https://reports.threatray.com/cac4da8d-6b05-4730-824f-52fb05d938e0) |
 | WeaXOR | SHA-256 | `27bb1f59916d8688fa901a66a7b8ab6ed721456cdece7fb2c485db06be60bbfd` | WeaXOR variant, .wex | 2026-08-31 | [Link](https://reports.threatray.com/d6249894-8d60-477f-baa7-48fb8e28655b) |
 | WeaXOR | SHA-256 | `46c447852825f49b87f2334633d5d4473248184424a1ccb85f5eee9483182689` | WeaXOR variant, .rox | 2026-10-15 | [Link](https://reports.threatray.com/566e7a99-452c-4eb7-98d4-8372a6729843) |
+
+## YARA hunting rules
+
+[rules.yar](rules.yar) contains four rules in article order:
+
+- `DSHBackdoor`: networking and WMI persistence code; matches all 19 sample files and the recovered regions tested.
+- `RustAVKillerLoader`: the December WINMM.dll loader; targets PE DLL files.
+- `RustAVKillerCore`: the recovered December core; also matches the tested headerless and padded buffers.
+- `TDGateWindows`: Windows x64 implant markers and clustered command comparisons; matches all five Windows builds tested.
+
+The rules were checked against the available whitelist and Malpedia corpora with no matches. Windows goodware coverage was limited to SDK fixtures. Memory-layout checks used recovered regions and static buffers; captured process-memory scanning was not tested.
