@@ -81,11 +81,4 @@ NemesIIS exploitation has brought backdoors, security-disabling tools and ransom
 
 ## YARA hunting rules
 
-[rules.yar](rules.yar) contains four rules in article order:
-
-- `DSHBackdoor`: networking and WMI persistence code; matches all 19 sample files and the recovered regions tested.
-- `RustAVKillerLoader`: the December WINMM.dll loader; targets PE DLL files.
-- `RustAVKillerCore`: the recovered December core; also matches the tested headerless and padded buffers.
-- `TDGateWindows`: Windows x64 implant markers and clustered command comparisons; matches all five Windows builds tested.
-
-The rules were checked against the available whitelist and Malpedia corpora with no matches. Windows goodware coverage was limited to SDK fixtures. Memory-layout checks used recovered regions and static buffers; captured process-memory scanning was not tested.
+[rules.yar](rules.yar)
